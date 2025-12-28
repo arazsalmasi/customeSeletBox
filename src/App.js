@@ -1,23 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import CustomSelect from "./components/customeSelect";
 
 function App() {
+  const [category, setCategory] = useState("");
+  const [options, setOptions] = useState([
+    "Education 🎓",
+    "Art 🎭",
+    "Sport ⚽",
+    "Games 🎮",
+  ]);
+
+  const handleAddNew = (newItem) => {
+    if (options.includes(newItem)) return;
+
+    setOptions((prev) => [...prev, newItem]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div class="h-screen flex items-center justify-center bg-gray-100">
+      <CustomSelect
+        label="Category"
+        options={options}
+        value={category}
+        onChange={setCategory}
+        onAddNew={handleAddNew}
+        placeholder="Choose category"
+      />
     </div>
   );
 }
