@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+///first commit
+
 export default function CustomSelect({
   label,
   options = [],
@@ -17,7 +19,7 @@ export default function CustomSelect({
   const inputRef = useRef(null);
 
   const filtered = options.filter((o) =>
-    o.toLowerCase().includes(search.toLowerCase())
+    o.toLowerCase().includes(search.toLowerCase()),
   );
 
   useEffect(() => {
